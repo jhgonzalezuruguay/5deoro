@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5 de Oro - Generador y Cábala</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 16px; }
+    .card { background: #1e293b; padding: 24px; border-radius: 16px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; color: #facc15; }
+    p { margin: 0 0 20px; color: #cbd5e1; font-size: 0.95rem; }
+    .bolillas { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
+    .bolilla { width: 52px; height: 52px; border-radius: 50%; background: #facc15; color: #0f172a; font-weight: bold; font-size: 1.25rem; display: flex; justify-content: center; align-items: center; }
+    button { background: #22c55e; color: #052e16; border: none; padding: 12px 20px; border-radius: 10px; font-weight: bold; font-size: 1rem; cursor: pointer; width: 100%; }
+    button:hover { background: #16a34a; }
+    .nota { margin-top: 16px; font-size: 0.75rem; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>5 de Oro Uruguay</h1>
+    <p>Generador rápido para probar tu suerte hoy</p>
+    <div class="bolillas" id="resultado">
+      <div class="bolilla">-</div><div class="bolilla">-</div><div class="bolilla">-</div><div class="bolilla">-</div><div class="bolilla">-</div>
+    </div>
+    <button onclick="generar()">Tirar 5 números</button>
+    <div class="nota">Solo para entretenimiento. Sin vínculo con La Banca.</div>
+  </div>
+  <script>
+    function generar() {
+      const nums = new Set();
+      while (nums.size < 5) nums.add(Math.floor(Math.random() * 48) + 1);
+      const ordenados = [...nums].sort((a, b) => a - b);
+      document.getElementById('resultado').innerHTML = ordenados.map(n => `<div class="bolilla">${n}</div>`).join('');
+    }
+  </script>
+</body>
+</html>
