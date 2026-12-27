@@ -4,6 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Suerte Uruguay — 5 de Oro, Quiniela y Tómbola</title>
+  <meta name="description" content="Generador rápido, buscador de sueños y cábala para compartir por WhatsApp." />
+
+  <!-- Vista previa para WhatsApp y redes (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://5deoro.apiwebuy.com/" />
+  <meta property="og:title" content="Suerte Uruguay — 5 de Oro, Quiniela y Tómbola" />
+  <meta property="og:description" content="Generador rápido, buscador de sueños y cábala para compartir por WhatsApp." />
+  <meta property="og:locale" content="es_UY" />
+
+  <!-- Vista previa para X / Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Suerte Uruguay — 5 de Oro, Quiniela y Tómbola" />
+  <meta name="twitter:description" content="Generador rápido, buscador de sueños y cábala para compartir por WhatsApp." />
+
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 16px; box-sizing: border-box; }
     .card { background: #1e293b; padding: 24px; border-radius: 18px; max-width: 440px; width: 100%; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,0.45); }
@@ -24,6 +38,23 @@
     .opt.active { background: #0ea5e9; border-color: #0ea5e9; color: #fff; font-weight: 600; }
     .btn { background: #22c55e; color: #052e16; border: none; padding: 13px 20px; border-radius: 10px; font-weight: 800; font-size: 1rem; cursor: pointer; width: 100%; }
     .btn:hover { background: #16a34a; }
+    .share-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-top: 10px; }
+    .btn-wa { background: #16a34a; color: #ffffff; border: none; padding: 11px 14px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+    .btn-wa:hover { background: #15803d; }
+    .btn-copy { background: #334155; color: #f8fafc; border: 1px solid #475569; padding: 11px 14px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+    .btn-copy:hover { border-color: #facc15; }
+    .estado-copy { min-height: 18px; margin-top: 8px; font-size: 0.82rem; color: #4ade80; }
+    .suenos-box { margin-top: 20px; padding-top: 18px; border-top: 1px solid #334155; text-align: left; }
+    .suenos-box h2 { margin: 0 0 8px; font-size: 1rem; color: #f8fafc; }
+    .buscador { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-size: 0.95rem; box-sizing: border-box; }
+    .buscador:focus { outline: none; border-color: #38bdf8; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .chip { background: #0f172a; color: #cbd5e1; border: 1px solid #334155; padding: 5px 10px; border-radius: 999px; font-size: 0.78rem; cursor: pointer; }
+    .chip:hover { border-color: #38bdf8; color: #fff; }
+    .resultados-suenos { margin-top: 12px; display: grid; gap: 6px; }
+    .sueno-item { display: flex; justify-content: space-between; align-items: center; background: #0f172a; padding: 9px 12px; border-radius: 10px; font-size: 0.9rem; cursor: pointer; border: 1px solid transparent; }
+    .sueno-item:hover { border-color: #38bdf8; }
+    .sueno-num { background: #38bdf8; color: #082f49; font-weight: 800; padding: 3px 9px; border-radius: 8px; }
     .nota { margin-top: 18px; font-size: 0.72rem; color: #94a3b8; line-height: 1.4; }
   </style>
 </head>
@@ -57,6 +88,25 @@
       </div>
       <div class="significado" id="sig-quiniela"></div>
       <button class="btn" onclick="generarQuiniela()">Tirar número de Quiniela</button>
+
+      <div class="suenos-box">
+        <h2>Buscador de sueños y cábala</h2>
+        <input
+          id="input-sueno"
+          class="buscador"
+          type="text"
+          placeholder="Escribí una palabra (ej.: perro, agua, fuego)"
+          oninput="buscarSueno(this.value)"
+        />
+        <div class="chips">
+          <button class="chip" type="button" onclick="usarPalabra('perro')">perro</button>
+          <button class="chip" type="button" onclick="usarPalabra('agua')">agua</button>
+          <button class="chip" type="button" onclick="usarPalabra('fuego')">fuego</button>
+          <button class="chip" type="button" onclick="usarPalabra('dinero')">dinero</button>
+          <button class="chip" type="button" onclick="usarPalabra('lluvia')">lluvia</button>
+        </div>
+        <div class="resultados-suenos" id="resultados-suenos"></div>
+      </div>
     </div>
 
     <!-- TÓMBOLA -->
@@ -71,6 +121,12 @@
       </div>
       <button class="btn" onclick="generarTombola()">Tirar jugada de Tómbola</button>
     </div>
+
+    <div class="share-row">
+      <button class="btn-wa" type="button" onclick="compartirWhatsApp()">Compartir en WhatsApp</button>
+      <button class="btn-copy" type="button" onclick="copiarJugada()">Copiar texto</button>
+    </div>
+    <div class="estado-copy" id="estado-copy"></div>
 
     <div class="nota">Solo para entretenimiento y cábala. Sin vínculo con La Banca. No predice resultados ni garantiza premios.</div>
   </div>
@@ -89,10 +145,41 @@
       90:"El miedo",91:"Excusado",92:"El médico",93:"Enamorado",94:"Cementerio",95:"Anteojos",96:"Marido",97:"La mesa",98:"Lavandera",99:"Hermanos"
     };
 
+    const sinonimosExtra = {
+      fuego: [8, 76, 86],
+      perros: [6],
+      aguas: [1, 9, 62],
+      plata: [32],
+      suerte: [3, 15, 32],
+      tormenta: [39, 83],
+      muerte: [47, 48, 70, 94],
+      policia: [12],
+      ladrones: [79],
+      robo: [79]
+    };
+
+    let tabActual = 'oro';
     let cifrasQuiniela = 2;
     let cantTombola = 5;
+    let ultimaJugada = {
+      oro: null,
+      quiniela: null,
+      tombola: null
+    };
+
+    function normalizar(texto) {
+      return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    }
+
+    function setEstado(msg) {
+      const el = document.getElementById('estado-copy');
+      el.textContent = msg;
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => { el.textContent = ''; }, 3000);
+    }
 
     function cambiarTab(id, el) {
+      tabActual = id;
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       el.classList.add('active');
@@ -103,6 +190,7 @@
       const nums = new Set();
       while (nums.size < 5) nums.add(Math.floor(Math.random() * 48) + 1);
       const ord = [...nums].sort((a, b) => a - b);
+      ultimaJugada.oro = ord.map(n => String(n).padStart(2, '0')).join(' - ');
       document.getElementById('res-oro').innerHTML = ord.map(n => `<div class="bolilla">${n}</div>`).join('');
     }
 
@@ -114,13 +202,69 @@
       document.getElementById('sig-quiniela').textContent = '';
     }
 
+    function mostrarQuiniela(num, etiquetaExtra = '') {
+      const txt = String(num).padStart(cifrasQuiniela, '0');
+      const dosUltimas = num % 100;
+      const cabala = `${String(dosUltimas).padStart(2, '0')} - ${suenos[dosUltimas]}`;
+      ultimaJugada.quiniela = { numero: txt, cabala: etiquetaExtra ? `${cabala} (${etiquetaExtra})` : cabala };
+      document.getElementById('res-quiniela').innerHTML = `<div class="bolilla quiniela">${txt}</div>`;
+      document.getElementById('sig-quiniela').textContent = `Cábala (${String(dosUltimas).padStart(2, '0')}): ${suenos[dosUltimas]}`;
+    }
+
     function generarQuiniela() {
       const max = cifrasQuiniela === 2 ? 100 : 1000;
       const n = Math.floor(Math.random() * max);
-      const txt = String(n).padStart(cifrasQuiniela, '0');
-      const dosUltimas = n % 100;
-      document.getElementById('res-quiniela').innerHTML = `<div class="bolilla quiniela">${txt}</div>`;
-      document.getElementById('sig-quiniela').textContent = `Cábala (${String(dosUltimas).padStart(2,'0')}): ${suenos[dosUltimas]}`;
+      mostrarQuiniela(n);
+    }
+
+    function usarPalabra(palabra) {
+      const input = document.getElementById('input-sueno');
+      input.value = palabra;
+      buscarSueno(palabra);
+    }
+
+    function buscarSueno(valor) {
+      const cont = document.getElementById('resultados-suenos');
+      const q = normalizar(valor);
+      if (!q) {
+        cont.innerHTML = '';
+        return;
+      }
+
+      const matches = [];
+      const vistos = new Set();
+
+      Object.entries(suenos).forEach(([clave, desc]) => {
+        const num = Number(clave);
+        const esMatchTexto = normalizar(desc).includes(q) || String(num).padStart(2, '0') === q;
+        if (esMatchTexto && !vistos.has(num)) {
+          vistos.add(num);
+          matches.push({ num, desc });
+        }
+      });
+
+      Object.entries(sinonimosExtra).forEach(([clave, nums]) => {
+        if (normalizar(clave).includes(q)) {
+          nums.forEach((num) => {
+            if (!vistos.has(num)) {
+              vistos.add(num);
+              matches.push({ num, desc: `${suenos[num]} (asociado a ${clave})` });
+            }
+          });
+        }
+      });
+
+      if (matches.length === 0) {
+        cont.innerHTML = `<div class="sueno-item"><span>Sin coincidencia directa en la tabla. Probá con <strong>agua</strong>, <strong>perro</strong> o <strong>fuego</strong>.</span></div>`;
+        return;
+      }
+
+      const top = matches.slice(0, 6);
+      mostrarQuiniela(top[0].num, `Coincidencia: ${top[0].desc}`);
+      cont.innerHTML = top.map(({ num, desc }) => {
+        const code = String(num).padStart(2, '0');
+        return `<div class="sueno-item" onclick="mostrarQuiniela(${num}, 'Elegido del buscador')"><span>${desc}</span><span class="sueno-num">${code}</span></div>`;
+      }).join('');
     }
 
     function setCantTombola(c) {
@@ -133,7 +277,47 @@
       const nums = new Set();
       while (nums.size < cantTombola) nums.add(Math.floor(Math.random() * 100));
       const ord = [...nums].sort((a, b) => a - b);
-      document.getElementById('res-tombola').innerHTML = ord.map(n => `<div class="bolilla tombola">${String(n).padStart(2,'0')}</div>`).join('');
+      const txt = ord.map(n => String(n).padStart(2, '0')).join(' - ');
+      ultimaJugada.tombola = txt;
+      document.getElementById('res-tombola').innerHTML = ord.map(n => `<div class="bolilla tombola">${String(n).padStart(2, '0')}</div>`).join('');
+    }
+
+    function armarMensaje() {
+      const url = 'https://5deoro.apiwebuy.com';
+      if (tabActual === 'oro') {
+        const nums = ultimaJugada.oro || 'Tocá generar para sacar números';
+        return `5 de Oro Uruguay: ${nums}\nProbá tu cábala acá: ${url}`;
+      }
+      if (tabActual === 'quiniela') {
+        if (!ultimaJugada.quiniela) {
+          return `Quiniela Uruguay: sacá tu número y cábala acá: ${url}`;
+        }
+        return `Quiniela Uruguay: ${ultimaJugada.quiniela.numero}\nCábala: ${ultimaJugada.quiniela.cabala}\nProbá acá: ${url}`;
+      }
+      const nums = ultimaJugada.tombola || 'Tocá generar para sacar números';
+      return `Tómbola Uruguay: ${nums}\nProbá tu jugada acá: ${url}`;
+    }
+
+    function compartirWhatsApp() {
+      const texto = armarMensaje();
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(texto)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    async function copiarJugada() {
+      const texto = armarMensaje();
+      try {
+        await navigator.clipboard.writeText(texto);
+        setEstado('Jugada copiada para pegar en WhatsApp.');
+      } catch (e) {
+        const area = document.createElement('textarea');
+        area.value = texto;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        document.body.removeChild(area);
+        setEstado('Jugada copiada.');
+      }
     }
   </script>
 </body>
