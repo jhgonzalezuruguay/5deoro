@@ -3,35 +3,137 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>5 de Oro - Generador y Cábala</title>
+  <title>Suerte Uruguay — 5 de Oro, Quiniela y Tómbola</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 16px; }
-    .card { background: #1e293b; padding: 24px; border-radius: 16px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
-    h1 { margin: 0 0 8px; font-size: 1.6rem; color: #facc15; }
-    p { margin: 0 0 20px; color: #cbd5e1; font-size: 0.95rem; }
-    .bolillas { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
-    .bolilla { width: 52px; height: 52px; border-radius: 50%; background: #facc15; color: #0f172a; font-weight: bold; font-size: 1.25rem; display: flex; justify-content: center; align-items: center; }
-    button { background: #22c55e; color: #052e16; border: none; padding: 12px 20px; border-radius: 10px; font-weight: bold; font-size: 1rem; cursor: pointer; width: 100%; }
-    button:hover { background: #16a34a; }
-    .nota { margin-top: 16px; font-size: 0.75rem; color: #94a3b8; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 16px; box-sizing: border-box; }
+    .card { background: #1e293b; padding: 24px; border-radius: 18px; max-width: 440px; width: 100%; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,0.45); }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; color: #facc15; }
+    .sub { margin: 0 0 18px; color: #cbd5e1; font-size: 0.9rem; }
+    .tabs { display: flex; gap: 6px; background: #0f172a; padding: 5px; border-radius: 12px; margin-bottom: 20px; }
+    .tab { flex: 1; background: transparent; color: #94a3b8; border: none; padding: 10px 6px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: 0.2s; }
+    .tab.active { background: #facc15; color: #0f172a; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .bolillas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0; min-height: 54px; align-items: center; }
+    .bolilla { width: 52px; height: 52px; border-radius: 50%; background: #facc15; color: #0f172a; font-weight: 800; font-size: 1.25rem; display: flex; justify-content: center; align-items: center; }
+    .bolilla.quiniela { width: auto; min-width: 96px; padding: 0 18px; border-radius: 14px; font-size: 2rem; background: #38bdf8; color: #082f49; }
+    .bolilla.tombola { background: #a78bfa; color: #1e1b4b; }
+    .significado { min-height: 22px; font-size: 0.95rem; color: #38bdf8; font-weight: 600; margin-bottom: 14px; }
+    .opciones { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .opt { background: #334155; color: #f8fafc; border: 1px solid #475569; padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; cursor: pointer; }
+    .opt.active { background: #0ea5e9; border-color: #0ea5e9; color: #fff; font-weight: 600; }
+    .btn { background: #22c55e; color: #052e16; border: none; padding: 13px 20px; border-radius: 10px; font-weight: 800; font-size: 1rem; cursor: pointer; width: 100%; }
+    .btn:hover { background: #16a34a; }
+    .nota { margin-top: 18px; font-size: 0.72rem; color: #94a3b8; line-height: 1.4; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>5 de Oro Uruguay</h1>
-    <p>Generador rápido para probar tu suerte hoy</p>
-    <div class="bolillas" id="resultado">
-      <div class="bolilla">-</div><div class="bolilla">-</div><div class="bolilla">-</div><div class="bolilla">-</div><div class="bolilla">-</div>
+    <h1>Suerte Uruguay</h1>
+    <p class="sub">Generador rápido de 5 de Oro, Quiniela y Tómbola</p>
+
+    <div class="tabs">
+      <button class="tab active" onclick="cambiarTab('oro', this)">5 de Oro</button>
+      <button class="tab" onclick="cambiarTab('quiniela', this)">Quiniela</button>
+      <button class="tab" onclick="cambiarTab('tombola', this)">Tómbola</button>
     </div>
-    <button onclick="generar()">Tirar 5 números</button>
-    <div class="nota">Solo para entretenimiento. Sin vínculo con La Banca.</div>
+
+    <!-- 5 DE ORO -->
+    <div id="panel-oro" class="panel active">
+      <div class="bolillas" id="res-oro">
+        <div class="bolilla">-</div><div class="bolilla">-</div><div class="bolilla">-</div><div class="bolilla">-</div><div class="bolilla">-</div>
+      </div>
+      <button class="btn" onclick="generarOro()">Tirar 5 números (1 al 48)</button>
+    </div>
+
+    <!-- QUINIELA -->
+    <div id="panel-quiniela" class="panel">
+      <div class="opciones">
+        <button class="opt active" id="q-2" onclick="setCifras(2)">2 cifras (00-99)</button>
+        <button class="opt" id="q-3" onclick="setCifras(3)">3 cifras (000-999)</button>
+      </div>
+      <div class="bolillas" id="res-quiniela">
+        <div class="bolilla quiniela">--</div>
+      </div>
+      <div class="significado" id="sig-quiniela"></div>
+      <button class="btn" onclick="generarQuiniela()">Tirar número de Quiniela</button>
+    </div>
+
+    <!-- TÓMBOLA -->
+    <div id="panel-tombola" class="panel">
+      <div class="opciones">
+        <button class="opt active" id="t-5" onclick="setCantTombola(5)">5 núm.</button>
+        <button class="opt" id="t-6" onclick="setCantTombola(6)">6 núm.</button>
+        <button class="opt" id="t-7" onclick="setCantTombola(7)">7 núm.</button>
+      </div>
+      <div class="bolillas" id="res-tombola">
+        <div class="bolilla tombola">--</div><div class="bolilla tombola">--</div><div class="bolilla tombola">--</div><div class="bolilla tombola">--</div><div class="bolilla tombola">--</div>
+      </div>
+      <button class="btn" onclick="generarTombola()">Tirar jugada de Tómbola</button>
+    </div>
+
+    <div class="nota">Solo para entretenimiento y cábala. Sin vínculo con La Banca. No predice resultados ni garantiza premios.</div>
   </div>
+
   <script>
-    function generar() {
+    const suenos = {
+      0:"Huevos",1:"Agua",2:"Niño",3:"San Cono",4:"La cama",5:"Gato",6:"Perro",7:"Revólver",8:"Incendio",9:"Arroyo",
+      10:"La leche",11:"Minero",12:"Soldado",13:"La yeta",14:"Borracho",15:"Niña bonita",16:"Anillo",17:"Desgracia",18:"Sangre",19:"Pescado",
+      20:"La fiesta",21:"La mujer",22:"El loco",23:"Cocinero",24:"Caballo",25:"Gallina",26:"La misa",27:"El peine",28:"El cerro",29:"San Pedro",
+      30:"Santa Rosa",31:"La luz",32:"Dinero",33:"Cristo",34:"Cabeza",35:"Pajarito",36:"Manteca",37:"Dentista",38:"Piedras",39:"Lluvia",
+      40:"Cura",41:"El cuchillo",42:"Zapatillas",43:"Balcón",44:"La cárcel",45:"El vino",46:"Tomates",47:"Muerto",48:"Muerto que habla",49:"La carne",
+      50:"El pan",51:"Serrucho",52:"Madre e hijo",53:"El barco",54:"La vaca",55:"La música",56:"La caída",57:"El jorobado",58:"Ahogado",59:"Las plantas",
+      60:"La virgen",61:"Escopeta",62:"Inundación",63:"Casamiento",64:"Llanto",65:"El cazador",66:"Lombrices",67:"Mordida",68:"Sobrinos",69:"Vicios",
+      70:"Muerto sueño",71:"Excremento",72:"Sorpresa",73:"Hospital",74:"Gente negra",75:"Payaso",76:"Las llamas",77:"Pierna mujer",78:"Ramera",79:"Ladrón",
+      80:"La bocha",81:"Las flores",82:"La pelea",83:"Mal tiempo",84:"La iglesia",85:"Linterna",86:"El humo",87:"Piojos",88:"El Papa",89:"La rata",
+      90:"El miedo",91:"Excusado",92:"El médico",93:"Enamorado",94:"Cementerio",95:"Anteojos",96:"Marido",97:"La mesa",98:"Lavandera",99:"Hermanos"
+    };
+
+    let cifrasQuiniela = 2;
+    let cantTombola = 5;
+
+    function cambiarTab(id, el) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('panel-' + id).classList.add('active');
+    }
+
+    function generarOro() {
       const nums = new Set();
       while (nums.size < 5) nums.add(Math.floor(Math.random() * 48) + 1);
-      const ordenados = [...nums].sort((a, b) => a - b);
-      document.getElementById('resultado').innerHTML = ordenados.map(n => `<div class="bolilla">${n}</div>`).join('');
+      const ord = [...nums].sort((a, b) => a - b);
+      document.getElementById('res-oro').innerHTML = ord.map(n => `<div class="bolilla">${n}</div>`).join('');
+    }
+
+    function setCifras(c) {
+      cifrasQuiniela = c;
+      document.getElementById('q-2').classList.toggle('active', c === 2);
+      document.getElementById('q-3').classList.toggle('active', c === 3);
+      document.getElementById('res-quiniela').innerHTML = `<div class="bolilla quiniela">${c === 2 ? '--' : '---'}</div>`;
+      document.getElementById('sig-quiniela').textContent = '';
+    }
+
+    function generarQuiniela() {
+      const max = cifrasQuiniela === 2 ? 100 : 1000;
+      const n = Math.floor(Math.random() * max);
+      const txt = String(n).padStart(cifrasQuiniela, '0');
+      const dosUltimas = n % 100;
+      document.getElementById('res-quiniela').innerHTML = `<div class="bolilla quiniela">${txt}</div>`;
+      document.getElementById('sig-quiniela').textContent = `Cábala (${String(dosUltimas).padStart(2,'0')}): ${suenos[dosUltimas]}`;
+    }
+
+    function setCantTombola(c) {
+      cantTombola = c;
+      [5, 6, 7].forEach(k => document.getElementById('t-' + k).classList.toggle('active', k === c));
+      document.getElementById('res-tombola').innerHTML = Array(c).fill('<div class="bolilla tombola">--</div>').join('');
+    }
+
+    function generarTombola() {
+      const nums = new Set();
+      while (nums.size < cantTombola) nums.add(Math.floor(Math.random() * 100));
+      const ord = [...nums].sort((a, b) => a - b);
+      document.getElementById('res-tombola').innerHTML = ord.map(n => `<div class="bolilla tombola">${String(n).padStart(2,'0')}</div>`).join('');
     }
   </script>
 </body>
